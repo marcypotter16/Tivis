@@ -8,3 +8,5 @@ You can color each parallel stripe of fabric with a different color, thus creati
 
 This project has a slideshow of cool PresetPatterns, and a CONSTRUCT mode in which you can create your own pattern. You can save pictures of the patterns, along with instructions
 about how to weave those patterns.
+
+Fully written in Processing.

@@ -1,3 +1,6 @@
+Label presetTitleLabel;
+Label paletteTitleLabel;
+
 abstract class UIElement {
   Point center;
   abstract void render();
@@ -115,16 +118,30 @@ class Button extends UIElement {
 class Label extends UIElement {
   String text;
   color col;
+  float size;
+  int align;
+
   Label(Point center, String text, color col) {
+    this(center, text, col, 13, CENTER);
+  }
+
+  Label(Point center, String text, color col, float size, int align) {
     this.center = center;
     this.text = text;
     this.col = col;
+    this.size = size;
+    this.align = align;
   }
+
   void render() {
+    pushStyle();
     fill(col);
-    textAlign(CENTER);
+    textSize(size);
+    textAlign(align, CENTER);
     text(text, center.x, center.y);
+    popStyle();
   }
+
   boolean handleClick() { return false; }
 }
 
@@ -198,6 +215,55 @@ UIManager ConstructUI() {
   return um;
 }
 
+
 UIManager SlideshowUI() {
-  return new UIManager();
+  UIManager um = new UIManager();
+
+  float colX = 24;
+  float spacing = 26;
+
+  String[] controls = {
+    "← →  Pattern",
+    "↑ ↓  Palette",
+    "T    Ruota",
+    "R    Costruisci",
+    "P    Guida",
+    "S    Salva PNG"
+  };
+
+  float controlsStartY = height / 2.0 - ((controls.length - 1) * spacing) / 2.0 + 30;
+
+  // Live title labels above the controls
+  presetTitleLabel = new Label(
+    new Point(colX, controlsStartY - 68),
+    currentPreset.name,
+    color(255),
+    18,
+    LEFT
+  );
+
+  paletteTitleLabel = new Label(
+    new Point(colX, controlsStartY - 44),
+    currentPalette.name,
+    color(255, 175),
+    13,
+    LEFT
+  );
+
+  um.elements.add(presetTitleLabel);
+  um.elements.add(paletteTitleLabel);
+
+  // Keybind hints stacked below
+  for (int i = 0; i < controls.length; i++) {
+    um.elements.add(new Label(
+      new Point(colX, controlsStartY + i * spacing),
+      controls[i],
+      color(255, 175),
+      13,
+      LEFT
+    ));
+  }
+
+  return um;
 }
+

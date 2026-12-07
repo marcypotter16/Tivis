@@ -9,5 +9,8 @@ void updateTheme() {
   currentPreset = allPresets[currentPresetIdx];
   slideshowTiling = new Tiling(GRID_SIZE, GRID_SIZE, currentPreset);
 
+  if (presetTitleLabel != null) presetTitleLabel.text = currentPreset.name;
+  if (paletteTitleLabel != null) paletteTitleLabel.text = currentPalette.name;
+
   println("Pattern: " + currentPreset.name + " | Palette: " + currentPalette.name);
 }
